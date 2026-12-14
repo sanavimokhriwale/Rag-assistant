@@ -14,7 +14,7 @@ load_dotenv()
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CHROMA_DIR = BASE_DIR / "data" / "chroma"
-MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 CHUNK_SIZE = 800        # characters per chunk
 CHUNK_OVERLAP = 150     # characters shared between neighbouring chunks
