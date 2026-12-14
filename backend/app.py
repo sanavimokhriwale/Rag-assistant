@@ -48,6 +48,8 @@ def chat(req: ChatRequest):
         return rag.answer(req.question, req.history, req.doc_ids)
     except KeyError:
         raise HTTPException(500, "GEMINI_API_KEY is not set (see .env.example)")
+     except Exception as e:
+        raise HTTPException(500, f"{type(e).__name__}: {e}")    
 
 
 @app.get("/api/documents")
