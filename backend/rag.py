@@ -19,7 +19,7 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 CHUNK_SIZE = 800        # characters per chunk
 CHUNK_OVERLAP = 150     # characters shared between neighbouring chunks
 TOP_K = 5               # chunks sent to the LLM
-MIN_SIMILARITY = 0.25   # below this we say "I don't know" (tune with evaluate.py)
+MIN_SIMILARITY = 0.15   # below this we say "I don't know" (tune with evaluate.py)
 
 # ---- Vector store (embeddings run locally, no API cost) ----
 _chroma = chromadb.PersistentClient(path=str(CHROMA_DIR))
@@ -137,7 +137,9 @@ def condense_question(question: str, history: list[dict]) -> str:
 
 
 PROMPT = """You are a document assistant. Answer the question using ONLY the context below.
-If the answer is not in the context, say: "I couldn't find that in the uploaded documents."
+If the answer is not in the context, say: "If the context only partly answers the question, answer with what 
+it does say and mention what is missing. 
+Only if the context is completely unrelated, say: "I couldn't find that in the uploaded documents.""
 Cite sources like [filename, p.N] after the statements they support. Be concise.
 
 Context:
