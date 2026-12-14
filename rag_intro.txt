@@ -1,0 +1,2 @@
+Retrieval-Augmented Generation (RAG) combines a retriever with a language model.
+The retriever finds relevant passages; the model writes an answer grounded in them.
