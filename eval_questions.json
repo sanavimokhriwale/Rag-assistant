@@ -1,0 +1,4 @@
+[
+  {"question": "Replace with a question about your document", "expected_keyword": "a keyword from the answer"},
+  {"question": "Write 20-30 of these, from different parts of your docs", "expected_keyword": "another keyword"}
+]
